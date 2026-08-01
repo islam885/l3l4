@@ -1,0 +1,14 @@
+# /etc/fail2ban/jail.d/wings-sftp.local
+[wings-sftp]
+enabled  = true
+filter   = wings-sftp
+port     = 2022
+protocol = tcp
+# поправьте logpath под реальный источник (см. комментарий в фильтре)
+logpath  = /var/log/pterodactyl/wings.log
+backend  = auto
+maxretry = 5
+findtime = 10m
+bantime  = 2h
+action   = nft-blackhole
+ignoreip = 127.0.0.1/8 46.42.239.242 20.29.50.98 94.131.83.55
